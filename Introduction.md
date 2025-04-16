@@ -33,3 +33,6 @@ Within the Authorisation Server, it is possible to obtain the well-known endpoin
 
 ## Contact and Support
 If you encounter any issue or have questions, please open an issue at: https://gitlab.com/raidiam-conformance/open-insurance/open-insurance-brasil/-/issues
+
+## Issues and Questions
+In case you find any issues or have any questions regarding the usage of the Mock OPIN please raise a ticket directly on the following GitLab page: https://gitlab.com/raidiam-conformance/open-insurance/open-insurance-brasil/-/issues.
