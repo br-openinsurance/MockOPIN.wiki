@@ -1,4 +1,3 @@
-## Introduction
 This documentation provides a practical overview of Mock OPIN and how to use it — whether through the Conformance Suite, locally, or via direct API testing using tools like Postman.
 
 ## What is Mock OPIN
