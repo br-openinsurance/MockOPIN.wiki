@@ -2,7 +2,7 @@
 
 To run Mock OPIN against the Conformance Suite (CS), use the following JSON objects in the JSON Configuration field for each respective phase in the Conformance Suite configuration page:
 <details>
-<summary><strong>JSON Configuration for Phase 3 APIs</strong></summary>
+<summary><strong>JSON Configuration for Phase 2 and Phase 3 APIs</strong></summary>
 
 ```
 {
@@ -24,14 +24,28 @@ To run Mock OPIN against the Conformance Suite (CS), use the following JSON obje
                     "dp": "FfSkQcKJ6tni85j0v0q7fzitNGxP-c0eWBCNh5lQoJfRHFBrO5DDBQNUeHjUzL_sr9tNan1AqHiGKNrlO_aXlO96a0SGGBdKo0yjnawe3iO5OixsWrMTA7tR7fAA0O9C6kjAQ2IdkaTOt7PSaKujcjIaaeHPkMifKQMVPehicsE",
                     "dq": "RqTFnC72ZGU-sejcExQEDovNmI23BaouroDOOmZyMeQLnQLp4jPWADE-elpJSIbyA4Z0MEfO83pFpgaTgl7SU06CCpitXZMjqMy0N0QsCDRv6i00rWhiRjwDRASA8hxCGWQ9AzfE9MuBY05U40LgLBiOg1i63IGtpwuhgYPwevk",
                     "qi": "2CmsncGUyMGex0qhlha3st3o_4If-e39rGWsAeccxpmCHHxNGS17ZH1KGp5IoiNT45KqGfYgDQq-1Vr9BZZpri8hvtRLdlkXnDhn4NpT7USl9L34cC8yQ5_uAEe5shGiPMyZpnh6JBhMI_AZD8l8h4QNojIsI0f1M8_dOaa3wCI"
+                },
+                {
+                    "kty": "RSA",
+                    "use": "enc",
+                    "alg": "RSA-OAEP",
+                    "kid": "6d1fa36d4e1f14739928edb6816a0d96aa48e9dcf1b44f810b627bf09d9550eb",
+                    "d": "BCQ11Q6H0VK6hGLfYEtv8XfQ5cnB6sVQiMiJN24JCUJi1LsXr9bnorND6uilPdLwjksTGkCiy25QKsLgUb6zXlAvCxUNQMj5T57bgRJUm6e6WzMTNLcJ8J-EF3yI5n7UYiVcEu_6hfflwi1XwJdy7Lo3jHbguhDrlXdHr_w9c8xlkYp0cV0L19in_hevmsuwCrh9-zVa3toafKfHuSuFt511ugpWA056iLf2Y_ef0TUMZhM32UDauh56VqNQ0CkZaQiTRQq1MfrbeaVlmcqmBH26n_C1nVEaLHhc51W2y0hnwzfmp_IZGdyLM6Pu9ZfbRZCXwSSNLJyXeJngwNsYYQ",
+                    "n": "t8NU-aZenBYoZ4rKpSVOU4AmaM0qNZjsxylsqx1fYSKB1xULbXhekQ4ld91cdpXRaofIEqx3QjqDkOgYX4FRz7z8O6PZfmSLdK0sL3ZTMXSmNJeOQ0rQ-HPnj8tgX6DS7nMgHdImH0V0qQI9sSwdJifplf_cHLXuCoyXtGsEVv1Dr_FLO5cXabB8SZsOIB6PZPHFQU6H44v15y5VkLeWHW1HxTMauGz9nmrAjqndW4skQRmDEgGHuhDwHWkFb2LCnHjPci6kBQxvRBF1q5hKFT0J8dRF2EMY-D5k4o_AjW-vQhHiWyA1fCGxP3xcEW6kB3Gf8imPRW-FJ9iXcTx2lw",
+                    "e": "AQAB",
+                    "p": "9S2O01p6o3p8JS-8XtdeRgwAxTqTu8D5O0VjNAVH0ZYyyaLHTkw-kPEMt0dTtOK_oPBe-ZvvLsrtVuASwDGW0DDDO73RnOnlM4XkydvrTukEOV9KQDeBJo3ybhgVuhvKrpsN-lBroXcA0YrqhfZMmxh_ThoUrC7CL9OJYB9-pec",
+                    "q": "v9_NaYZgtPMat1bvjLWMUT_j4Q2at_5aVwMnyzzgy2_46rjbEEEcmYi1uCzQvFjA1cva9jonJlP6cQIeun_ZMak97j8G2DB2iXptR0Aetwg241lIwYHIGgHczGD9CTe4O9I7N_iMiD2xlrQzGOr7D3JZkM5-6BYymvjoMzSmM9E",
+                    "dp": "lRuE3jMLnLqUH8V9SSyvz-fi3A_44tnEeXCEmZGQkP1Im-pcTdj-wAVpV1mQpdS0-DrXd_SGrS2K1CfoH2zJLIpLYdzaSxTQaNpIPx95Zv89q2qxbIaVDA6N3rjVFd9rD2-LO62HF6aZH9bdNGWLR1PJsIUaB3FUdeOvi3779gc",
+                    "dq": "cgLsLc35XMwvjc2MnhGqhQTvxWSuELKEv7tSRAOyl2-7es3I7YmjEuAXCo8moSQjwWZWf4TiinXQFKJr2-noBwhHkm_FA2UYqmwizvmcxqmM497DyqfxXPLKXm8rK_T99h3frkx0ROhTw_bjfeTytaT-73qkEghOnaNVZkfckmE",
+                    "qi": "XNc88m36_EJGsV1b41DuV9Y3gy_PH2MzpmMh-SUmMEodnjy_JXl25LfgXnq4SxTkBZG_RH-NWAXqPhRRr4V77XnQhW2jhns_XkZzTB1VtKZOmiHw1xEZZShbN7Th0eOKFMQdEuduYmgTLwY90xmzy2KnhS3P9HpJvTRA7izcsuo"
                 }
             ]
         }
     },
     "resource": {
         "resourceUrl": "https://matls-auth.mockinsurance.poc.raidiam.io/open-insurance/insurance-patrimonial/v1",
-        "consentUrl": "https://matls-auth.mockinsurance.opinbrasil.com.br/open-insurance/consents/v2/consents",
-        "brazilCpf": "50813355717",
+        "consentUrl": "https://matls-api.mockinsurance.opinbrasil.com.br/open-insurance/consents/v2/consents",
+        "brazilCpf": "76109277673",
         "brazilOrganizationId": "4b75db2e-a0c0-4359-a077-684e88fa695c"
     },
     "consent": {
@@ -50,6 +64,7 @@ To run Mock OPIN against the Conformance Suite (CS), use the following JSON obje
         "key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCnTfD+gTqtjMYc\n0AXEUzRpCwzeQN79Z55wFYMetAO9d096XTS/JD2A7iDQ5x0GXMegJY6qf8vf9LRM\nkL1YG2zX8SR3VJLVXermKnTp/WWXCo0KdTarjy5w94YRIeKPyWL0wUWeEIxC4gDX\nMapnmDoOjM0A8TI147bI8Exo44OTzIDW9aIOPVyAs8cRk3zjV5J9cFwT8UrWtR3E\nbMud/j9PffhsuJLLMWvtREXA6qCIYT5I4w8AuvG0TO0C8WqzUGO7ZSahVtBgP6h3\nW2DHhL71yw7GQnZ//2JAeo6L1vluDmGMHXAN/gAkfDYuW2yrSAzVh3k5WyoY122i\nf/afbNEVAgMBAAECggEAQkgSrgGsqY0X/9o6Lql4HhWOp46zyVj/4A/lvog64xkd\nl7DNcNx+sVGmFp05VofzXnMCrnGq57Meqya8nOdgm7yhYdVTxsxKf51abElDsi8v\n6XC+lAFJuN+Xcbom9Cgo2Cap2hFcQDMheh/nDtu0RIdrwG/OIKNyivEIlJVuT2MU\n7afvfU4FAczYO896soBoNzkgfT7YY++Ww8MbOcyO5WiBRivoWfHrsLu8h6zjdBn3\nRMTMaTX6/nUXCJDIq8f11c9mgQuxQMPXD/pEVXcqz+FE3mABfM7UIJt3c3VMlH4Y\npW02AJ2GQ1WIIt5iJ9aouzmjjRrzcXnv1PsCMJIUEQKBgQDkjskXa66mWd9ZaTlb\n8xRzaqBDslISlh5K2I1VKKvRyZ2kHCE9dc/+lBE/uU4teEe5lN7T5VvcktP2WKfc\nRiGWKrzUqQN6+hp16ANBYid5R0D59Vdu8X3XLt7DbjPIWb+GP4Y/Lmus8Emoz6NI\nECsJ9HhEiHYYOwd6jkXuGW8sVwKBgQC7ZGdpuv6yNaQEMNCKOMKkGwrczgHrg/2x\nuE6w+ifJg+kE25pOS4mtr+RyuuNKeFztHH2IyEnw69WXcUyo7JC28u2IbmKI0sAJ\nn7LKVAQY7XvMA8k7QOLy6vZOTR1p2qkzXyXtVdq/GeS+ba5uS8DqQB++MEJCX1tG\ngO7AgvOKcwKBgQCfBlYWTJ8tMXT8wgDd4EjHcVXnJEiElBypmPjlWrIJ+o0LpWLf\nX3yDtkQ2IVmqu3i0QEe2CWycETEXw2GwGr+9uyi9kodQZnpItVCmioPKl3A3OqRG\nFhKnyP3H3oJ7ES74WnSuuz7CCkJGCYqjVlSLzaRsksIQY+n1NM6lNt8qawKBgCpt\n/nhTLc4+FQgZ4W4akf/EW75JKugft7agy7iIu6+GHaHK83Jc6iyYkfpkVIiNHkVV\n2Rq6dvuE+pTSw4/QGKhD8wKcM9VVGsRTE5F6Wn8mboxwIwU2mOx1xRVPoqRQLVWD\narwFX4U7oK55eTBiGKkxob5XgPk0TB93nBeczvX/AoGBAIGGg37vsWForhnawQ0x\nLhvzTMNkeh1RNSOzm6B8yKAOF+NpCeRZpG3jidSlHoFDuEVv7gfjtWEYcFQ7x2ly\np+kaOT3pUietBGudjsbu3vOwR7SVrCPH/Nh6nstGVucLCOb8KefOlHNtU6TIWNaZ\nrP3FmoTYFaSvR2wCozZ5OSWe\n-----END PRIVATE KEY-----\n"
     }
 }
+
 ```
 </details>
 
