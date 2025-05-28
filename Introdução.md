@@ -32,4 +32,4 @@ No Authorisation Server, é possível obter o endpoint well-known, registrado co
 ![image](https://github.com/user-attachments/assets/5d9d0a9e-0c6f-479e-a401-d8524c45d2df)
 
 ## Problemas e Dúvidas
-Caso encontre algum problema ou tenha alguma dúvida sobre o uso do Mock OPIN, por favor, abra um ticket diretamente na seguinte página do GitLab: https://gitlab.com/raidiam-conformance/open-insurance/open-insurance-brasil/-/issues.
+Caso encontre algum problema ou tenha alguma dúvida sobre o uso do Mock OPIN, por favor, abra um ticket diretamente no Service Desk do ecossistema: https://servicedesk.opinbrasil.com.br/
