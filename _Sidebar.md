@@ -1,4 +1,4 @@
 **Mock Open Insurance**
-- [Introduction](https://github.com/br-openinsurance/MockOPIN/wiki/Introduction)
-- [APIs Available](https://github.com/br-openinsurance/MockOPIN/wiki/APIs-Available)
-- [How to Use](https://github.com/br-openinsurance/MockOPIN/wiki/How-to-Use)
+- [Introdução](https://github.com/br-openinsurance/MockOPIN/wiki/Introdução)
+- [APIs Disponíveis](https://github.com/br-openinsurance/MockOPIN/wiki/APIs-Disponíveis)
+- [Como Usar](https://github.com/br-openinsurance/MockOPIN/wiki/Como-Usar)
