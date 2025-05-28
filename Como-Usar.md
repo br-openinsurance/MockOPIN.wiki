@@ -1,8 +1,8 @@
-## Running Mock OPIN with the Conformance Suite
+## Executando o Mock OPIN via Conformance Suite
 
-To run Mock OPIN against the Conformance Suite (CS), use the following JSON objects in the JSON Configuration field for each respective phase in the Conformance Suite configuration page:
+Para executar o Mock OPIN via Conformance Suite (CS), use o seguinte JSON no campo JSON Configuration para cada fase respectiva na página de configuração do Conformance Suite:
 <details>
-<summary><strong>JSON Configuration for Phase 2 and Phase 3 APIs</strong></summary>
+<summary><strong>Configuração JSON para APIs da Fase 2 e da Fase 3</strong></summary>
 
 ```
 {
@@ -68,15 +68,14 @@ To run Mock OPIN against the Conformance Suite (CS), use the following JSON obje
 ```
 </details>
 
-## Running Mock OPIN Locally
+## Executando o Mock OPIN localmente
 
-You can run Mock OPIN locally by following the steps in the `README` file available in this repository: [Mock OPIN GitHub Repository](https://github.com/br-openinsurance/MockOPIN)
+Você pode executar o Mock OPIN localmente seguindo as etapas do arquivo `README` disponível neste repositório: [Mock OPIN GitHub Repository](https://github.com/br-openinsurance/MockOPIN)
 
-After running the specified commands, all necessary containers will be up and running — including both the Mock OPIN server and, optionally, the Conformance Suite, if you enable it using the instructions provided there.
+Depois de executar os comandos especificados, todos os contêineres necessários estarão em funcionamento, incluindo o servidor Mock OPIN e, opcionalmente, o Conformance Suite, se você o habilitar usando as instruções fornecidas lá.
 
-There are two usage modes:
+Há dois modos de uso local:
+- **Mock OPIN + CS (localmente):** Executar testes diretamente entre o Mock e o CS localmente.
+- **Somente Mock OPIN (localmente):** Interaja com os endpoints do Mock OPIN manualmente usando ferramentas como o Postman ou a partir de sua própria implementação.
 
-- **Mock OPIN + CS (locally):** Run tests directly between Mock and CS locally.
-- **Mock OPIN only (locally):** Interact with the Mock endpoints manually using tools like Postman or from your own implementation.
-
-For reference on the available endpoints, refer to the [APIs Available](https://github.com/br-openinsurance/MockOPIN/wiki/APIs-Available) section.
+Para obter referência sobre os endpoints disponíveis, consulte a seção [APIs disponíveis] (https://github.com/br-openinsurance/MockOPIN/wiki/APIs-Available).
