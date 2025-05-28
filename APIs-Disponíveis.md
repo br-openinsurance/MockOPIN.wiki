@@ -26,7 +26,7 @@ Veja abaixo o status atual das implementações de APIs no Mock OPIN:
 | 3 | Quote Contract LifePension | v1.13.0  | ✅ Disponível | |
 | 3 | Quote Financial Risk | v1.9.0   | ✅ Disponível | |
 | 3 | Quote Housing | v1.9.0   | ✅ Disponível | |
-| 3 | Quote Patrimonial | v1.10.0  | ✅ Disponível | Todas as branches incluídas: Business, Condominium, Diverse Risks, Home, Lead. |
+| 3 | Quote Patrimonial | v1.10.0  | ✅ Disponível | Todas as branches incluídas. |
 | 3 | Quote Person | v1.11.0  | ✅ Disponível | |
 | 3 | Quote Responsibility | v1.9.0   | ✅ Disponível | |
 | 3 | Quote Rural | v1.9.0   | ✅ Disponível | |
