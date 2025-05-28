@@ -78,4 +78,4 @@ Há dois modos de uso local:
 - **Mock OPIN + CS (localmente):** Executar testes diretamente entre o Mock e o CS localmente.
 - **Somente Mock OPIN (localmente):** Interaja com os endpoints do Mock OPIN manualmente usando ferramentas como o Postman ou a partir de sua própria implementação.
 
-Para obter referência sobre os endpoints disponíveis, consulte a seção [APIs disponíveis] (https://github.com/br-openinsurance/MockOPIN/wiki/APIs-Available).
+Para obter referência sobre os endpoints disponíveis, consulte a seção [APIs disponíveis](https://github.com/br-openinsurance/MockOPIN/wiki/APIs-Available).
