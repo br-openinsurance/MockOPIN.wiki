@@ -68,6 +68,15 @@ Para executar o Mock OPIN via Conformance Suite (CS), use o seguinte JSON no cam
 ```
 </details>
 
+## Acesso à Conta de Cliente no Mock OPIN
+O Mock OPIN possui alguns usuários já cadastrados em seu ambiente. Para que o cliente possa obter dados do Mock OPIN, é necessário utilizar um dos conjuntos de credenciais disponíveis.
+
+Um dos usuários disponíveis é:
+
+1. Ralph Bragg – Pessoa Física
+- Usuário: ralph.bragg@gmail.com
+- Senha: P@ssword01
+
 ## Executando o Mock OPIN localmente
 
 Você pode executar o Mock OPIN localmente seguindo as etapas do arquivo `README` disponível neste repositório: [Mock OPIN GitHub Repository](https://github.com/br-openinsurance/MockOPIN)
