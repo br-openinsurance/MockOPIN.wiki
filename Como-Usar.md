@@ -33,8 +33,6 @@ No Authorisation Server, é possível obter o endpoint well-known, registrado co
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/5d9d0a9e-0c6f-479e-a401-d8524c45d2df" />
 
----
-
 ## 1. Utilizando a Versão Hospedada
 
 Essa versão trata-se do Mock OPIN com estrutura hospedada pelo ecossistema, com APIs acessíveis por meio das informações disponíveis no diretório citadas acima. O Mock OPIN está disponível em ambiente hospedado para facilitar testes rápidos e sem necessidade de configuração local.
@@ -129,8 +127,6 @@ Essa versão trata-se do Mock OPIN com estrutura hospedada pelo ecossistema, com
       - Uma requisição para criação de cotação no Mock OPIN
 
 ⚠️ Importante: Para que a collection funcione corretamente, especialmente nas operações que envolvem criptografia (como envio de payloads protegidos), é necessário instalar a seguinte biblioteca utilitária no Postman: https://joolfe.github.io/postman-util-lib/ (instruções para instalação no link).
-
----
 
 ## 2. Utilizando a Versão Local
 
