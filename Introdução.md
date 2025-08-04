@@ -1,7 +1,6 @@
-Esta documentação fornece uma visão geral prática do Mock OPIN e como usá-lo - seja por meio do Conformance Suite, localmente ou por meio de testes diretos de API usando ferramentas como o Postman.
-
 ## O que é o Mock OPIN
-O Mock OPIN é o transmissor de dados modelo do ecossistema do Open Insurance - é uma aplicação open source que simula um participante e seus usuários. Seu objetivo é oferecer uma implementação de referência padronizada que ajude os participantes do ecossistema a:
+
+O Mock OPIN é uma aplicação open source que simula o papel de transmissor de dados no ecossistema do Open Insurance Brasil. Ele representa um participante fictício e seus usuários. Seu objetivo é oferecer uma implementação de referência padronizada que ajude os participantes do ecossistema a:
 
 * Acelerar o desenvolvimento de aplicações compatíveis;
 * Compreender os comportamentos de testes esperados no Conformance Suite;
@@ -9,27 +8,18 @@ O Mock OPIN é o transmissor de dados modelo do ecossistema do Open Insurance - 
 
 Ao fornecer uma solução totalmente de código aberto e pré-configurada, o Mock OPIN pode ser integrado a pipelines internas para dar suporte a testes e desenvolvimentos, fortalecendo a garantia de qualidade em todo o ecossistema.
 
-## Onde encontrar o Mock OPIN
-O Mock OPIN está disponível como um projeto open source neste repositório e também está deployado para uso geral. O servidor Mock OPIN está devidamente registrado no Sandbox Directory, juntamente com informações essenciais para teste, como seu endpoint well-known e as URLs de recursos.
+## Objetivo da Ferramenta
 
-## Obtenção dos URIs do Mock OPIN
-O Mock OPIN está registrado sob a organização OPEN INSURANCE BRASIL - PEERS, que tem os seguintes identificadores:
+O Mock OPIN tem como principal finalidade apoiar os participantes do Open Insurance Brasil na validação de seus fluxos técnicos. Entre seus objetivos, destacam-se:
 
-```
-"OrganisationId": "4b75db2e-a0c0-4359-a077-684e88fa695c",
-"OrganisationName": "OPEN INSURANCE BRASIL - PEERS",
-```
+- Simular os principais fluxos de dados exigidos no ecossistema Open Insurance;
+- Facilitar a aplicação dos padrões técnicos e requisitos regulatórios;
+- Apoiar o processo de homologação, conformidade e interoperabilidade entre instituições;
+- Servir como ferramenta educativa e de validação técnica para iniciantes e equipes avançadas;
+- Promover a colaboração do ecossistema OPIN.
 
-Você pode procurá-lo no Diretório Sandbox usando seu `CustomerFriendlyName` ou seu `AuthorisationServerId`:
+## Workshop sobre o Mock Open Insurance
 
-```
-"CustomerFriendlyName": "Mock Insurance - sandbox",
-"AuthorisationServerId": "2597c75c-01d4-414e-84ba-e61384c67382"
-```
-![image](https://github.com/user-attachments/assets/06e9a4fa-e88f-45a5-8400-0ef97ca4886d)
+Em 06/06/2025 foi realizado o **[Workshop: Mock Open Insurance](https://www.youtube.com/watch?v=7-26bVPDcoI&ab_channel=OpenInsuranceBrasil)**, que apresentou a ferramenta, casos de uso, processo de configuração, execução de testes e respondeu dúvidas das participantes.
 
-No Authorisation Server, é possível obter o endpoint well-known, registrado como “OpenID Discovery Document URI” e todos os recursos que o Mock OPIN suporta atualmente, conforme mostrado abaixo:
-![image](https://github.com/user-attachments/assets/5d9d0a9e-0c6f-479e-a401-d8524c45d2df)
-
-## Problemas e Dúvidas
-Caso encontre algum problema ou tenha alguma dúvida sobre o uso do Mock OPIN, por favor, abra um ticket diretamente no Service Desk do ecossistema: https://servicedesk.opinbrasil.com.br/
+A gravação está disponível no link acima e é recomendada para quem deseja entender melhor a aplicação prática do Mock OPIN.
