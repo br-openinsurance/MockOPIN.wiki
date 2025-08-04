@@ -118,8 +118,7 @@ Essa versão trata-se do Mock OPIN com estrutura hospedada pelo ecossistema, com
    7. Clique em _"Run Test"_ para rodar o módulo de teste desejado
 
 4. **Para uso via Postman,** disponibilizamos uma collection inicial pronta e o seguinte passo a passo:
-   1. Baixe a collection JSON disponível aqui: [OPIN Quotes Local.postman_collection.json](https://github.com/user-attachments/files/21569900/OPIN.Quotes.Local.postman_collection.json)
-
+   1. Baixe a collection JSON disponível aqui: [OPIN Quotes.postman_collection.json](https://github.com/user-attachments/files/21582817/OPIN.Quotes.postman_collection.json)
    2. Abra o Postman
    3. Importe o arquivo baixado
    3. Execute as requisições da collection para testar os endpoints simulados, verificando respostas e comportamentos. A collection contém:
