@@ -1,4 +1,4 @@
-Veja abaixo o status atual das implementações de APIs no Mock OPIN:
+Esta página lista todas as APIs do Open Insurance Brasil que já estão disponíveis no Mock OPIN, além de incluir os desenvolvimentos em andamento. Use a tabela abaixo para verificar o status de cada implementação e a versão suportada para a mesma:
 
 | Fase | API | Versão | Status | Observação |
 | --- |---|---|---|---|
