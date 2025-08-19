@@ -4,8 +4,8 @@ Esta página apresenta um guia completo para a utilização o Mock OPIN, tanto e
 
 O Mock OPIN possui alguns usuários já cadastrados em seu ambiente. Na hora da solicitação de consentimento, para que o cliente possa obter dados do Mock OPIN, é necessário utilizar uma das credenciais disponíveis abaixo:
 
-1. Ralph Bragg – Pessoa Física
-- Usuário: ralph.bragg@gmail.com
+1. Usuário 1 – Pessoa Física
+- Usuário: usuario1@seguradoramodelo.com.br
 - Senha: P@ssword01
 
 ## Onde encontrar o Mock OPIN
