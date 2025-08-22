@@ -116,6 +116,7 @@ Essa versão trata-se do Mock OPIN com estrutura hospedada pelo ecossistema, com
    5. Clique em _"JSON"_ e cole a configuração fornecida no campo
    6. Clique em _"Create Test Plan"_
    7. Clique em _"Run Test"_ para rodar o módulo de teste desejado
+   8. Use as credenciais do usuário desejado, disponíveis no início desta página, na etapa de redirecionamento
 
 4. **Para uso via Postman,** disponibilizamos uma collection inicial pronta e o seguinte passo a passo:
    1. Baixe a collection JSON disponível aqui: [OPIN Quotes.postman_collection.json](https://github.com/user-attachments/files/21582817/OPIN.Quotes.postman_collection.json)
