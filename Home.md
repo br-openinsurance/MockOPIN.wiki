@@ -16,6 +16,9 @@ Consulte a lista de todas as APIs já implementadas e disponíveis no Mock OPIN,
 - **[Como Usar](https://github.com/br-openinsurance/MockOPIN/wiki/Como-Usar)**  
 Orientações e passo a passo sobre onde encontrar o Mock OPIN, como utilizar sua versão hosteada e sua versão local (incluindo configuração pronta para uso via Conformance Suite e collection pronta para uso via Postman).
 
+- **[FAQ](https://github.com/br-openinsurance/MockOPIN/wiki/FAQ)**
+Dúvidas comuns sobre o uso do Mock OPIN ou relacionadas a ele.
+
 Recomendamos começar pela página de Introdução.
 
 ## Assista ao Workshop Oficial
