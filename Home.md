@@ -10,13 +10,13 @@ Saiba o que é o Mock OPIN e seu propósito no ecossistema do Open Insurance.
 - **[Casos de Uso](https://github.com/br-openinsurance/MockOPIN/wiki/Casos-de-Uso)**  
 Entenda o que pode ser testado com o Mock OPIN hoje e quais são os casos de uso planejados para estarem disponíveis em breve.
 
-- **[APIs Disponíveis](https://github.com/br-openinsurance/MockOPIN/wiki/APIs-Disponíveis)**  
+- **[APIs Disponíveis](https://github.com/br-openinsurance/MockOPIN/wiki/APIs-Disponíveis)**   
 Consulte a lista de todas as APIs já implementadas e disponíveis no Mock OPIN, incluindo suas versões, status de disponibilidade e notas relevantes.
 
 - **[Como Usar](https://github.com/br-openinsurance/MockOPIN/wiki/Como-Usar)**  
 Orientações e passo a passo sobre onde encontrar o Mock OPIN, como utilizar sua versão hosteada e sua versão local (incluindo configuração pronta para uso via Conformance Suite e collection pronta para uso via Postman).
 
-- **[FAQ](https://github.com/br-openinsurance/MockOPIN/wiki/FAQ)**
+- **[FAQ](https://github.com/br-openinsurance/MockOPIN/wiki/FAQ)**  
 Dúvidas comuns sobre o uso do Mock OPIN ou relacionadas a ele.
 
 Recomendamos começar pela página de Introdução.
