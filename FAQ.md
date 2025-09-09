@@ -1,7 +1,18 @@
 Esta seção reúne perguntas frequentes sobre o uso do Mock OPIN.
 
 <details>
-<summary>1. Como posso rodar meu servidor localmente junto com o Conformance Suite local, assim como o Mock OPIN faz?</summary>
+<summary>1. Consigo testar meu fluxo de transmissão de dados usando o Mock OPIN como um iniciador (ou seja, fazendo chamadas para meu servidor)?</summary>
+<br>
+O cenário descrito corresponde ao papel de uma TPP (Third Party Provider), responsável por executar chamadas e validar as respostas dos participantes.
+<br><br>
+Atualmente, não é possível usar o Mock OPIN como iniciador para fazer chamadas ao seu servidor pois o mesmo corresponde a um transmissor de dados e não um iniciador. No entanto, esse fluxo pode ser testado completamente pelo motor de conformidade (Conformance Suite), que realiza 
+as chamadas e valida os resultados retornados pelos servidores em questão.
+<br><br>
+Paralelamente, está em desenvolvimento o módulo Mock TPP, que terá a capacidade de atuar como uma TPP. A primeira release está prevista para outubro, com releases parciais até dezembro para cobrir todas as APIs. Assim, será possível também executar esses fluxos diretamente pelo Mock OPIN.
+</details>
+
+<details>
+<summary>2. Como posso rodar meu servidor localmente junto com o Conformance Suite local, assim como o Mock OPIN faz?</summary>
 <br>
 Para rodar o Conformance Suite (CS) junto com o seu servidor local, de forma semelhante ao que fazemos com o Mock OPIN na opção de execução local, alguns ajustes foram necessários. Em resumo: usamos o `docker-compose.yml` oficial do CS em conjunto com um container chamado `mtls`, que funciona como um proxy. Ele garante que as chamadas da CS (como `auth.local` e `api.local`) sejam encaminhadas para os serviços corretos no ambiente local, como o Authorization Server e o Resource Server. Além disso, os clientes de autenticação já vêm pré-configurados no container `auth` e usam certificados específicos. Isso permite que o CS simule requisições reais e valide o seu servidor como se fosse um participante do ecossistema Open Insurance.
 <br><br>
