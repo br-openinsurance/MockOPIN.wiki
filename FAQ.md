@@ -3,7 +3,7 @@ Esta seção reúne perguntas frequentes sobre o uso do Mock OPIN.
 <details>
 <summary>1. Como posso rodar meu servidor localmente junto com o Conformance Suite local, assim como o Mock OPIN faz?</summary><br>
 Para rodar o Conformance Suite (CS) junto com o seu servidor local, de forma semelhante ao que fazemos com o Mock OPIN na opção de execução local, alguns ajustes foram necessários. Em resumo: usamos o `docker-compose.yml` oficial do CS em conjunto com um container chamado `mtls`, que funciona como um proxy. Ele garante que as chamadas da CS (como `auth.local` e `api.local`) sejam encaminhadas para os serviços corretos no ambiente local, como o Authorization Server e o Resource Server. Além disso, os clientes de autenticação já vêm pré-configurados no container `auth` e usam certificados específicos. Isso permite que o CS simule requisições reais e valide o seu servidor como se fosse um participante do ecossistema Open Insurance.
-
+<br><br> 
 A seguir, detalhamos com maior precisão os exatos ajustes que fizemos para rodar o Conformance Suite localmente e integrá-lo com o Mock OPIN local. Eles podem ser usados como base para adaptar à sua necessidade:
 <details>
 <summary>Mais detalhes</summary><br>
