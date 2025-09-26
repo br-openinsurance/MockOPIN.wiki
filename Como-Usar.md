@@ -7,7 +7,7 @@ O Mock OPIN possui alguns usuários já cadastrados em seu ambiente. Na hora da 
 1. Usuário 1 – Pessoa Física
 - Usuário: usuario1@seguradoramodelo.com.br
 - Senha: P@ssword01
-- CPFf: 76109277673
+- CPF: 76109277673
 
 ## Onde encontrar o Mock OPIN
 
