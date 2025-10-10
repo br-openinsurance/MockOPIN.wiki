@@ -66,7 +66,7 @@ Essa versão trata-se do Mock OPIN com estrutura hospedada pelo ecossistema, com
    3. Selecione o plano de testes desejado
    4. Copie a configuração a seguir:
       <details>
-      <summary><strong>Configuração JSON para APIs da Fase 2 e da Fase 3</strong></summary>
+      <summary><strong>Configuração JSON para APIs da Fase 2 e da Fase 3 (Utilizando o Usuário 1)</strong></summary>
 
       ```
       {
