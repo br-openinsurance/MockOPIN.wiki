@@ -19,11 +19,11 @@ Esta página lista todas as APIs do Open Insurance Brasil que já estão dispon�
 | 2 | Rural | v1.4.0 | ✅ Disponível | 
 | 2 | Transport | v1.3.0 | ✅ Disponível |
 | 3 | Claim Notification | v1.4.0   | ✅ Disponível | |
+| 3 | Contract LifePension | v1.13.0  | ✅ Disponível | |
 | 3 | Endorsement | v1.3.0   | ✅ Disponível | |
 | 3 | Quote Acceptance and Branches Abroad | v1.9.0   | ✅ Disponível | |
 | 3 | Quote Auto | v1.9.0   | ✅ Disponível | |
 | 3 | Quote Capitalization | v1.10.0  | ✅ Disponível | |
-| 3 | Quote Contract LifePension | v1.13.0  | ✅ Disponível | |
 | 3 | Quote Financial Risk | v1.9.0   | ✅ Disponível | |
 | 3 | Quote Housing | v1.9.0   | ✅ Disponível | |
 | 3 | Quote Patrimonial | v1.10.0  | ✅ Disponível | Todas as branches incluídas. |
