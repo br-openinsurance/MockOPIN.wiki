@@ -107,7 +107,7 @@ Essa versão trata-se do Mock OPIN com estrutura hospedada pelo ecossistema, com
             }
          },
          "resource": {
-            "consentUrl": "https://matls-api.mockinsurance.opinbrasil.com.br/open-insurance/consents/v2/consents",
+            "consentUrl": "https://matls-api.mockinsurance.opinbrasil.com.br/open-insurance/consents/v3/consents",
             "brazilCpf": "76109277673",
             "brazilOrganizationId": "4b75db2e-a0c0-4359-a077-684e88fa695c"
          },
