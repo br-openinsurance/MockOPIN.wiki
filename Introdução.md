@@ -20,7 +20,7 @@ O Mock OPIN tem como principal finalidade apoiar os participantes do Open Insura
 
 ## Observação sobre persistência de dados
 Os consentimentos criados no Mock OPIN são automaticamente resetados no dia 1 de cada mês.
-Esse procedimento é realizado para garantir a integridade e consistência do banco de dados utilizado no ambiente de simulação.
+Esse procedimento é realizado para garantir a integridade e consistência do banco de dados da ferramenta.
 
 ## Workshop sobre o Mock Open Insurance
 
