@@ -65,11 +65,11 @@ Essa versão trata-se do Mock OPIN com estrutura hospedada pelo ecossistema, com
    2. Clique em _"Create a new test plan"_
    3. Selecione o plano de testes desejado
    4. Copie a configuração a seguir:
-      <details>
-      <summary><strong>Configuração JSON para APIs da Fase 2 e da Fase 3 (Utilizando o Usuário 1)</strong></summary>
+<details>
+<summary><strong>Configuração JSON para APIs da Fase 2 e da Fase 3 (Utilizando o Usuário 1)</strong></summary>
 
-      ```
-      {
+```
+{
     "alias": "opin",
     "resource": {
         "consentUrl": "https://matls-api.mockinsurance.opinbrasil.com.br/open-insurance/consents/v3/consents",
@@ -87,77 +87,6 @@ Essa versão trata-se do Mock OPIN com estrutura hospedada pelo ecossistema, com
     "server": {
         "discoveryUrl": "https://auth.mockinsurance.opinbrasil.com.br/.well-known/openid-configuration"
     },
-    "browser": [
-        {
-            "match": "https://auth.mockinsurance.opinbrasil.com.br/auth*",
-            "tasks": [
-                {
-                    "task": "Login",
-                    "optional": true,
-                    "match": "https://auth.mockinsurance.opinbrasil.com.br/interaction*",
-                    "commands": [
-                        [
-                            "text",
-                            "name",
-                            "login",
-                            "usuario1@seguradoramodelo.com.br",
-                            "optional"
-                        ],
-                        [
-                            "text",
-                            "name",
-                            "password",
-                            "P@ssword01",
-                            "optional"
-                        ],
-                        [
-                            "click",
-                            "xpath",
-                            "//button[contains(text(),\"Sign in\")]",
-                            "optional"
-                        ]
-                    ]
-                },
-                {
-                    "task": "Consent",
-                    "optional": true,
-                    "match": "https://auth.mockinsurance.opinbrasil.com.br/interaction*",
-                    "commands": [
-                        [
-                            "wait",
-                            "xpath",
-                            "//*",
-                            60,
-                            ".*Before proceeding, we need to confirm some information:*",
-                            "update-image-placeholder-optional"
-                        ],
-                        [
-                            "click",
-                            "xpath",
-                            "//input[@id='consent-toggle']/following-sibling::div[1]"
-                        ],
-                        [
-                            "click",
-                            "id",
-                            "continue-button"
-                        ]
-                    ]
-                },
-                {
-                    "task": "Verify Complete",
-                    "match": "*/test/*/callback*",
-                    "commands": [
-                        [
-                            "wait",
-                            "id",
-                            "submission_complete",
-                            10
-                        ]
-                    ]
-                }
-            ]
-        }
-    ],
     "client": {
         "jwks": {
             "keys": [
@@ -231,8 +160,8 @@ Essa versão trata-se do Mock OPIN com estrutura hospedada pelo ecossistema, com
         "ca": "-----BEGIN CERTIFICATE-----\nMIIDsjCCApqgAwIBAgIUenuKHOEaNb9R9Fr9hA32/SbpyBEwDQYJKoZIhvcNAQEL\nBQAwcTELMAkGA1UEBhMCQlIxHjAcBgNVBAoTFU9wZW4gSW5zdXJhbmNlIEJyYXNp\nbDEXMBUGA1UECxMOT3BlbiBJbnN1cmFuY2UxKTAnBgNVBAMTIE9wZW4gSW5zdXJh\nbmNlIFJvb3QgU0FOREJPWCAtIEcxMB4XDTIxMTIwMTIyNTcwMFoXDTI2MTEzMDIy\nNTcwMFowcTELMAkGA1UEBhMCQlIxHjAcBgNVBAoTFU9wZW4gSW5zdXJhbmNlIEJy\nYXNpbDEXMBUGA1UECxMOT3BlbiBJbnN1cmFuY2UxKTAnBgNVBAMTIE9wZW4gSW5z\ndXJhbmNlIFJvb3QgU0FOREJPWCAtIEcxMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A\nMIIBCgKCAQEAxh1kGDqRGt9sxpSHETvGmPLdlwQ1wn6BR9qWXq2Agagy6NKh+YAT\nSPSEHU8vQm5Vf1hJHmh5T/3bMUrE2unFhfn0qHCGyUgAdj+U4lsn/z/3CibLl7YL\ngFNn949iMNeRyC1JIbKrbYHfVuSpD0PBR22AxJw0DLzfFEub2N1Rz3oD70eukABu\nDm49oKhBgJc0dveJsGyifO9GppNh0xWnpfifrRF/h/Ou7gLFjV4TtgzTCijjJoiR\nbC7N51nMiiHKm//n0eMxJxbsFF+XgL2WKrLJaneXypTQYzHX6FJeZ7onUu3+hlcp\nh1Z/b7QUPw7DIxVS5h6IiCgNSM+EUDvL6QIDAQABo0IwQDAOBgNVHQ8BAf8EBAMC\nAQYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUNDLvbnIBtgofaJsV3uJdV9UM\nt5MwDQYJKoZIhvcNAQELBQADggEBABlaAJexuhXRDPaV3x2YCRHW7GNrlsiXAyzz\njlCoLd1hXX+yeN5jpHZ/NFkcvs19DuazOGSepgETFhR5lvVOLFNqy1mqgDz3sX16\nZHatd1MI/VZ0IdJULgmavi5ZrHOlHlsr3rTt2bDZRc7Y5CnP87LaUQXtojMa2aSC\nA9Mf5MhpGW6joE1KwO1NfaSw4XFY4VE8vLxb/kgLpBZUhjiR5i5wkriQXGxBeEo0\nEFe5KDO9k+++er/KrEh1Jj1WFyQaN43KG6xWFBZMEeTs7+f+9+4I7O0aiMLkAugO\n9C357pLb5x5sTxPouf6gtlmnveQbfHR1KU6VqA4chiRfmF8huNo=\n-----END CERTIFICATE-----"
     }
 }
-      ```
-      </details>
+```
+</details>
    5. Clique em _"JSON"_ e cole a configuração fornecida no campo
    6. Clique em _"Create Test Plan"_
    7. Clique em _"Run Test"_ para rodar o módulo de teste desejado
