@@ -5,7 +5,7 @@ Esta página lista todas as APIs do Open Insurance Brasil que já estão dispon�
 | 2 | Acceptance and Branches Abroad | v2.0.0 | ✅ Disponível | 
 | 2 | Auto | v2.0.0 | ✅ Disponível | 
 | 2 | Capitalization Title | v2.0.0 | ✅ Disponível | 
-| 2 | Consents | v2.7.0  <br> v3.0.0| ✅ Disponível |
+| 2 | Consents | v3.0.0 | ✅ Disponível |
 | 2 | Customers | v2.0.0| ✅ Disponível |
 | 2 | Financial Assistance | v2.0.0 | ✅ Disponível | 
 | 2 | Financial Risk | v2.0.0 | ✅ Disponível | 
