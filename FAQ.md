@@ -8,7 +8,7 @@ O cenário descrito corresponde ao papel de uma TPP (Third Party Provider), resp
 Atualmente, não é possível usar o Mock OPIN como iniciador para fazer chamadas ao seu servidor pois o mesmo corresponde a um transmissor de dados e não um iniciador. No entanto, esse fluxo pode ser testado completamente pelo motor de conformidade (Conformance Suite), que realiza 
 as chamadas e valida os resultados retornados pelos servidores em questão.
 <br><br>
-Paralelamente, está em desenvolvimento o módulo Mock TPP, que terá a capacidade de atuar como uma TPP. A primeira release está prevista para outubro, com releases parciais até dezembro para cobrir todas as APIs. Assim, será possível também executar esses fluxos diretamente pelo Mock OPIN.
+Paralelamente, o módulo Mock TPP já está disponível e atua como uma TPP, em https://tpp.mockinsurance.opinbrasil.com.br/. Com ele, também é possível executar esses fluxos diretamente, além do motor de conformidade.
 </details>
 
 <details>

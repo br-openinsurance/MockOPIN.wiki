@@ -1,0 +1,244 @@
+{
+  "info": {
+    "_postman_id": "3a9f4591-1590-4bee-af8b-d4a2f51a926d",
+    "name": "OPIN Quotes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "24172345",
+    "description": "Collection de exemplo do Mock OPIN (cotacao patrimonial - lead). PRE-REQUISITOS: (1) instale a postman-util-lib numa variavel GLOBAL chamada 'pmlib_code' (conteudo de https://joolfe.github.io/postman-util-lib/dist/bundle.js); (2) configure o certificado de cliente mTLS em Settings > Certificates para os hosts matls-*. Troque authBase/apiBase para apontar a um ambiente local."
+  },
+  "item": [
+    {
+      "name": "Sandbox Token",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "if (!pm.globals.get('pmlib_code')) {",
+              "    throw new Error(\"postman-util-lib nao instalada: crie uma variavel GLOBAL chamada 'pmlib_code' \" + \"com o conteudo de https://joolfe.github.io/postman-util-lib/dist/bundle.js\");",
+              "}",
+              "var header = {",
+              "\"alg\": \"PS256\", //jwk.alg",
+              "\"kid\": \"ngmMFmT_mltEJMBeJqIPH0v087wRrifAJhNSP6oRThQ\"",
+              "};",
+              "",
+              "var uuid = require('uuid'); ",
+              "var jti = uuid.v4(); ",
+              "",
+              "var payload = {",
+              "  \"sub\": \"4Dm7aC1PFcbrvH0iaTLng\",",
+              "  \"aud\": \"https://auth.mockinsurance.opinbrasil.com.br/token\",",
+              "  \"iss\": \"4Dm7aC1PFcbrvH0iaTLng\",",
+              "  \"jti\": jti,",
+              "};",
+              "",
+              "const jwk = {",
+              "                    \"kty\": \"RSA\",",
+              "                    \"alg\": \"PS256\",",
+              "                    \"use\": \"sig\",",
+              "                    \"kid\": \"ngmMFmT_mltEJMBeJqIPH0v087wRrifAJhNSP6oRThQ\",",
+              "                    \"n\": \"okjsHGUp-PU8SWlZnc_Ib529glptkZPanJ7yLg1TBKFY4kd-A6saOCe4spHtox6yFHdE51r2UhkoNBUijP0bhnhumY7Y0vVx8uiH7NFvCk-0tYEWkHAqo8grnnNhlpj5M0MkO3p7eWxQUWPpkOxcH1IYCa4EWhgveBlURCd_pQ40Dy8en2zCZNx32u0aTdM0Nu0NMpXOG9s_dLxMKMsXgdMYoKMCGqBA_1jhC55wyNSHSU3LQHGVQpNIX_8kwLIZy9kUxExEtZ8ODWYZewFK9tZDTdAutnTdViDa8XuLPbTnqkxUVgBomp7d1BDuFjkJD36ABOLRBuvRf-LJgpkf1w\",",
+              "                    \"e\": \"AQAB\",",
+              "                    \"d\": \"KmQAAP7P8u8kO0zgkt92zOkYWpeCbXeAsE64lhz25Yu76wefvBeStr5xeXuy5lwbSktJXWGeXB2kKc6ngsqOyRZmVYhBzQE-LaRd9RdT-Q6O9qZsnXgfOz8LXc1n3W3CEojkSwEYhcQsSsZdeXS0L55DFyw0iNAufiGnqFHk_tkHNPyssXBXW4lmAmVMyzc8NgcbSuWMNU5cnk8Qarjw0818YTi5WusDHtu3ZsOENRisPdNCQ73rGt6PYxSOOr1Y45v61Tyu9syagUtJLNDzZ9Holyqww0oN4wxZM4lW72FxnohoDxasQZHpkodeTEgkWzR92svbrqSER7zaxUW8IQ\",",
+              "                    \"p\": \"2mnH-0pI895XQZbwnyTyPgZjrQ6gVa_NOBGgQiuHxKQ0YupghiOx4rbZIj8AD7ocR89mCM7ZhPEuN6-4xE55_1d7_NmpIt7_omaLW9nwi16igJuwEqFAdXGIDcDYZpbrsrx8MnP9qL0FnY2uuiJbAA9pYj462tvIG3GN8ymDxlE\",",
+              "                    \"q\": \"vjZmaPjqyiVOnwW-ExndRs2vWrJ1lLuDOcH0Fe0ISp1m9UGpIsS5fWebJwHuca1mYkgwtFtekT2lNvJX2n9a7-VMn07h0SN6gla34_wqCFW9xCUtrJXEqnPLU-21mr-iU3NiD53PE-d-6imRXvN0_No0tqmxuDDoqIxwC9ZJcac\",",
+              "                    \"dp\": \"FfSkQcKJ6tni85j0v0q7fzitNGxP-c0eWBCNh5lQoJfRHFBrO5DDBQNUeHjUzL_sr9tNan1AqHiGKNrlO_aXlO96a0SGGBdKo0yjnawe3iO5OixsWrMTA7tR7fAA0O9C6kjAQ2IdkaTOt7PSaKujcjIaaeHPkMifKQMVPehicsE\",",
+              "                    \"dq\": \"RqTFnC72ZGU-sejcExQEDovNmI23BaouroDOOmZyMeQLnQLp4jPWADE-elpJSIbyA4Z0MEfO83pFpgaTgl7SU06CCpitXZMjqMy0N0QsCDRv6i00rWhiRjwDRASA8hxCGWQ9AzfE9MuBY05U40LgLBiOg1i63IGtpwuhgYPwevk\",",
+              "                    \"qi\": \"2CmsncGUyMGex0qhlha3st3o_4If-e39rGWsAeccxpmCHHxNGS17ZH1KGp5IoiNT45KqGfYgDQq-1Vr9BZZpri8hvtRLdlkXnDhn4NpT7USl9L34cC8yQ5_uAEe5shGiPMyZpnh6JBhMI_AZD8l8h4QNojIsI0f1M8_dOaa3wCI\"",
+              "                }",
+              "",
+              "eval(pm.globals.get('pmlib_code'))",
+              "const signed_jwt = pmlib.jwtSign(jwk,payload, header, 300, 'PS256')",
+              "pm.collectionVariables.set('clientAssertion', signed_jwt);"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = JSON.parse(responseBody);",
+              "pm.collectionVariables.set(\"token\", jsonData.access_token);",
+              "",
+              "pm.test(\"response status test expected 200, got \" + pm.response.code, function() {",
+              "    pm.response.to.have.status(200)",
+              "})",
+              "",
+              "pm.test(\"access token present - \" + jsonData.access_token, function() {",
+              "    pm.expect(jsonData.access_token).not.to.be.empty;",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "strictSSL": false
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded;charset=UTF-8"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "type": "text"
+            },
+            {
+              "key": "scope",
+              "value": "{{scope}}",
+              "type": "text"
+            },
+            {
+              "key": "client_assertion",
+              "value": "{{clientAssertion}}",
+              "type": "text"
+            },
+            {
+              "key": "client_assertion_type",
+              "value": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{authBase}}/token"
+      },
+      "response": []
+    },
+    {
+      "name": "Sandbox Quote",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-fapi-interaction-id",
+            "value": "{{fapiInteractionId}}",
+            "type": "text"
+          },
+          {
+            "key": "x-idempotency-key",
+            "value": "{{idempotencyKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"data\":{\"consentId\":\"{{consentId}}\",\"expirationDateTime\":\"{{expirationDateTime}}\",\"quoteCustomer\":{\"identificationData\":{\"updateDateTime\":\"{{updateDateTime}}\",\"brandName\":\"Organização A\",\"civilName\":\"Juan Kaique Cláudio Fernandes\",\"cpfNumber\":\"76109277673\",\"companyInfo\":{\"cnpjNumber\":\"01773247000563\",\"name\":\"Empresa da Organização A\"},\"hasBrazilianNationality\":true,\"contact\":{\"postalAddresses\":[{\"address\":\"Av Naburo Ykesaki, 1270\",\"townName\":\"Marília\",\"countrySubDivision\":\"SP\",\"postCode\":\"10000000\",\"country\":\"BRA\"}]}},\"qualificationData\":{\"updateDateTime\":\"{{updateDateTime}}\",\"pepIdentification\":\"NAO_EXPOSTO\",\"lifePensionPlans\":\"NAO_SE_APLICA\"},\"complimentaryInformationData\":{\"updateDateTime\":\"{{updateDateTime}}\",\"startDate\":\"{{startDate}}\",\"productsServices\":[{\"contract\":\"string\",\"type\":\"MICROSSEGUROS\"}]}},\"quoteData\":{\"coverages\":[{\"branch\":\"0111\",\"code\":\"SERVICOS_EMERGENCIAIS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"SERVICOS_DE_CONVENIENCIA\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"GARANTIA_ESTENDIDA_ORIGINAL\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"GARANTIA_ESTENDIDA_AMPLIADA\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"GARANTIA_ESTENDIDA_REDUZIDA\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"COMPLEMENTACAO_DE_GARANTIA\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"CESSANTES_LUCRO_BRUTO_LUCRO_LIQUIDO_E_DESPESAS_FIXAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"CESSANTES_LUCRO_LIQUIDO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"CESSANTES_DESPESAS_FIXAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"CESSANTES_PERDA_DE_RECEITA_OU_INTERRUPCAO_DE_NEGOCIOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_OBRAS_CIVIS_CONSTRUCAO_E_INSTALACAO_E_MONTAGEM\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_AFRETAMENTOS_DE_AERONAVES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_ARMAZENAGEM_FORA_DO_CANTEIRO_DE_OBRAS_OU_LOCAL_SEGURADO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_DANOS_EM_CONSEQUENCIA_DE_ERRO_DE_PROJETO_RISCO_DO_FABRICANTE\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_DANOS_MORAIS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_DESPESAS_COM_DESENTULHO_DO_LOCAL\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_DESPESAS_DE_SALVAMENTO_E_CONTENCAO_DE_SINISTROS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_DESPESAS_EXTRAORDINARIAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_EQUIPAMENTOS_DE_ESCRITORIO_E_INFORMATICA\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_EQUIPAMENTOS_MOVEIS_OU_ESTACIONARIOS_UTILIZADOS_NA_OBRA\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_FERRAMENTAS_DE_PEQUENO_E_MEDIO_PORTE\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_HONORARIOS_DE_PERITO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_INCENDIO_APOS_O_TERMINO_DE_OBRAS_ATE_TRINTA_DIAS_EXCETO_PARA_REFORMAS_OU_AMPLIACOES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_LUCROS_CESSANTES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_MANUTENCAO_AMPLA_ATE_VINTE_E_QUATRO_MESES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_MANUTENCAO_SIMPLES_ATE_VINTE_E_QUATRO_MESES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_OBRAS_CONCLUIDAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_OBRAS_TEMPORARIAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_OBRAS_INSTALACOES_CONTRATADAS_ACEITAS_E_OU_COLOCADAS_EM_OPERACAO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_PROPRIEDADES_CIRCUNVIZINHAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_RECOMPOSICAO_DE_DOCUMENTOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_RESPONSABILIDADE_CIVIL_EMPREGADOR\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_FUNDACAO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_STANDS_DE_VENDA\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_TRANSPORTE_TERRESTRE\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"ENGENHARIA_TUMULTOS_GREVES_E_LOCKOUT\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"BANCOS_DANOS_MATERIAIS_CAUSADOS_AO_COFRE_FORTE\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"BANCOS_DANOS_MATERIAIS_CAUSADOS_AOS_CAIXAS_ELETRONICOS_ATM\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"BANCOS_INFIDELIDADE_DE_FUNCIONARIOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"BANCOS_VALORES_NO_INTERIOR_DO_ESTABELECIMENTO_DENTRO_E_OU_FORA_DE_COFRE_FORTE\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"BANCOS_VALORES_NO_INTERIOR_DE_CAIXAS_ELETRONICOS_ATM\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"BANCOS_VALORES_EM_MAOS_DE_PORTADORES_EM_TRANSITO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_ALAGAMENTO_INUNDACAO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_ALUGUEL_PERDA_OU_PAGAMENTO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_ANUNCIOS_LUMINOSOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_BAGAGEM\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_BASICA_INCENDIO_RAIO_EXPLOSAO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_BASICA_DANOS_MATERIAIS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_BASICA_DE_OBRAS_CIVIS_EM_CONSTRUCAO_E_INSTALACOES_E_MONTAGENS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_BENS_DE_TERCEIROS_EM_PODER_DO_SEGURADO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_CARGA_DESCARGA_ICAMENTO_E_DESCIDA\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_DANOS_ELETRICOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_DANOS_NA_FABRICACAO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_DERRAME_D_AGUA_OU_OUTRA_SUBSTANCIA_LIQUIDA_DE_INSTALACOES_DE_CHUVEIROS_AUTOMATICOS_SPRINKLERS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_DESMORONAMENTO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_DESPESAS_ADICIONAIS_OUTRAS_DESPESAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_DESPESAS_EXTRAORDINARIAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_DESPESAS_FIXA\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_DETERIORACAO_DE_MERCADORIAS_EM_AMBIENTES_FRIGORIFICADOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_EQUIPAMENTOS_ARRENDADOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_EQUIPAMENTOS_CEDIDOS_A_TERCEIROS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_EQUIPAMENTOS_CINEMATOGRAFICOS_FOTOGRAFICOS_DE_AUDIO_E_VIDEO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_EQUIPAMENTOS_DIVERSOS_OUTRAS_MODALIDADES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_EQUIPAMENTOS_ELETRONICOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_EQUIPAMENTOS_ESTACIONARIOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_EQUIPAMENTOS_MOVEIS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_EQUIPAMENTOS_PORTATEIS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_FIDELIDADE_DE_EMPREGADOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_HONORARIOS_DE_PERITOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_IMPACTO_DE_VEICULOS_E_QUEDA_DE_AERONAVES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_IMPACTO_DE_VEICULOS_TERRESTRES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_LINHAS_DE_TRANSMISSAO_E_DISTRIBUICAO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_LUCROS_CESSANTES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_MOVIMENTACAO_INTERNA_DE_MERCADORIAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_PATIOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_QUEBRA_DE_MAQUINAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_QUEBRA_DE_VIDROS_ESPELHOS_MARMORES_E_GRANITOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_RECOMPOSICAO_DE_REGISTROS_E_DOCUMENTOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_ROUBO_DE_BENS_DE_HOSPEDES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_ROUBO_DE_VALORES_EM_TRANSITO_EM_MAOS_DE_PORTADOR\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_ROUBO_E_FURTO_MEDIANTE_ARROMBAMENTO\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_ROUBO_E_OU_FURTO_QUALIFICADO_DE_VALORES_NO_INTERIOR_DO_ESTABELECIMENTO_DENTRO_E_OU_FORA_DE_COFRES_FORTES_OU_CAIXAS_FORTES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_TERRORISMO_E_SABOTAGEM\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_TUMULTOS_GREVES_LOCKOUT_E_ATOS_DOLOSOS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_VAZAMENTO_DE_TUBULACOES_E_TANQUES\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_VAZAMENTO_DE_TUBULACOES_HIDRAULICAS\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"RNO_VENDAVAL_FURACAO_CICLONE_TORNADO_GRANIZO_QUEDA_DE_AERONAVES_OU_QUAISQUER_OUTROS_ENGENHOS_AEREOS_OU_ESPACIAIS_IMPACTO_DE_VEICULOS_TERRESTRES_E_FUMACA\",\"description\":\"string\"},{\"branch\":\"0111\",\"code\":\"OUTRAS\",\"description\":\"string\"}]}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{apiBase}}/open-insurance/quote-patrimonial/v1/lead/request"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const uuid = require('uuid');",
+              "pm.collectionVariables.set('fapiInteractionId', uuid.v4());",
+              "pm.collectionVariables.set('idempotencyKey', uuid.v4());",
+              "const now = new Date();",
+              "const iso = (d) => d.toISOString().replace(/\\.\\d{3}Z$/, 'Z');",
+              "pm.collectionVariables.set('updateDateTime', iso(now));",
+              "pm.collectionVariables.set('startDate', now.toISOString().slice(0, 10));",
+              "pm.collectionVariables.set('expirationDateTime', iso(new Date(now.getTime() + 60 * 60 * 1000)));"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200/201, got ' + pm.response.code, function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "pm.test('resposta tem objeto data', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json).to.have.property('data');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "authBase",
+      "value": "https://matls-auth.mockinsurance.opinbrasil.com.br"
+    },
+    {
+      "key": "apiBase",
+      "value": "https://matls-api.mockinsurance.opinbrasil.com.br"
+    },
+    {
+      "key": "scope",
+      "value": "quote-patrimonial-lead"
+    },
+    {
+      "key": "consentId",
+      "value": "urn:raidiam:493c5f4e-6ff0-4e7a-b710-8a7fb5aa13ca"
+    },
+    {
+      "key": "clientAssertion",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "fapiInteractionId",
+      "value": ""
+    },
+    {
+      "key": "idempotencyKey",
+      "value": ""
+    },
+    {
+      "key": "expirationDateTime",
+      "value": ""
+    },
+    {
+      "key": "updateDateTime",
+      "value": ""
+    },
+    {
+      "key": "startDate",
+      "value": ""
+    }
+  ]
+}

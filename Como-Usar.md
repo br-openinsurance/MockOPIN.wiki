@@ -168,25 +168,82 @@ Essa versão trata-se do Mock OPIN com estrutura hospedada pelo ecossistema, com
    8. Use as credenciais do usuário desejado, disponíveis no início desta página, na etapa de redirecionamento
 
 4. **Para uso via Postman,** disponibilizamos uma collection inicial pronta e o seguinte passo a passo:
-   1. Baixe a collection JSON disponível aqui: [OPIN Quotes.postman_collection.json](https://github.com/user-attachments/files/21582817/OPIN.Quotes.postman_collection.json)
+   1. Baixe a collection JSON disponível aqui: [OPIN.Quotes.postman_collection.json](https://raw.githubusercontent.com/wiki/br-openinsurance/MockOPIN/OPIN.Quotes.postman_collection.json)
    2. Abra o Postman
    3. Importe o arquivo baixado
-   3. Execute as requisições da collection para testar os endpoints simulados, verificando respostas e comportamentos. A collection contém:
+   4. Execute as requisições da collection para testar os endpoints simulados, verificando respostas e comportamentos. A collection contém:
       - Uma requisição para geração de token
       - Uma requisição para criação de cotação no Mock OPIN
 
-⚠️ Importante: Para que a collection funcione corretamente, especialmente nas operações que envolvem criptografia (como envio de payloads protegidos), é necessário instalar a seguinte biblioteca utilitária no Postman: https://joolfe.github.io/postman-util-lib/ (instruções para instalação no link).
+⚠️ Importante: para a collection funcionar, especialmente nas operações com criptografia, instale a biblioteca utilitária postman-util-lib (https://joolfe.github.io/postman-util-lib/) e guarde o código dela numa variável global chamada `pmlib_code`. Os endpoints usam mTLS, então configure também o certificado de cliente no Postman, em Settings > Certificates, para os hosts `matls-*`.
 
 ## 2. Utilizando a Versão Local
 
-Essa versão trata-se do Mock OPIN clonado de repositório open source, com possibilidade de execução local e adaptação conforme as necessidades do participante.
-
-Para usuários que desejam rodar o Mock OPIN localmente, basta seguir as etapas do arquivo README disponível neste repositório: [Mock OPIN GitHub Repository](https://github.com/br-openinsurance/MockOPIN)
-
-Depois de executar os comandos especificados, todos os contêineres necessários estarão em funcionamento, incluindo o servidor Mock OPIN e, opcionalmente, o Conformance Suite, se você o habilitar usando as instruções fornecidas lá.
+Essa versão é o Mock OPIN clonado do repositório open source, para rodar na sua máquina e adaptar conforme a sua necessidade. Todo o ambiente roda localmente: o Authorization Server, o gateway mTLS e o Resource Server sobem em contêineres. A sua aplicação, o iniciador que você quer testar, roda na mesma máquina e chama os endpoints locais.
 
 Há dois modos de uso local:
-- **Mock OPIN + CS (localmente):** Executar testes diretamente entre o Mock e o CS localmente.
-- **Somente Mock OPIN (localmente):** Interaja com os endpoints do Mock OPIN manualmente usando ferramentas como o Postman ou a partir de sua própria implementação.
+- **Mock OPIN + Conformance Suite:** executar os testes entre o Mock e a Conformance Suite, localmente.
+- **Somente Mock OPIN:** interagir com os endpoints do Mock manualmente (Postman ou a sua própria implementação).
 
-Para obter referência sobre os endpoints disponíveis, consulte a seção [APIs disponíveis](https://github.com/br-openinsurance/MockOPIN/wiki/APIs-Available).
+### 2.1 Subir o Mock localmente
+
+Pré-requisitos: Java 17, Gradle e Docker.
+
+1. Rode `make setup` uma vez. Ele publica os modelos de API usados pelo Mock.
+2. Adicione ao seu arquivo hosts: `127.0.0.1 auth.local`, `127.0.0.1 api.local`, `127.0.0.1 directory`.
+3. Gere os certificados locais do ambiente com o gerador do projeto. Eles ficam em `mock-service-os/certs`.
+4. Rode `make run`. Sobem todos os contêineres: o Authorization Server, o gateway mTLS e o Resource Server.
+5. Para rodar junto com a Conformance Suite, use `make setup-cs` e depois `make run-with-cs`, acessível em `https://localhost:8443`.
+
+### 2.2 Como o ambiente está organizado
+
+- **Authorization Server** (`auth.local` / `matls-auth.local`): emite e valida os tokens e apresenta as telas de login e consentimento.
+- **Gateway mTLS** (porta 443): termina o TLS, valida o certificado de cliente contra a CA local e encaminha a chamada para o serviço certo.
+- **Resource Server** (`api.local` / `matls-api.local`): expõe as APIs do Open Insurance.
+- A CA local fica em `mock-service-os/certs/ca.crt`. É ela que valida o certificado de cliente que você apresenta no mTLS.
+
+### 2.3 Registrar o seu client no Authorization Server local
+
+Os clients ficam em `mock-service-os/mock_as/mongo-seed/opin/init_clients.json`. Na subida do ambiente, esse arquivo carrega a lista de clients.
+
+Para cadastrar o seu:
+
+1. Acrescente uma entrada com o seu `client_id`, o seu `jwks` (ou `jwks_uri`), os `redirect_uris`, os `grant_types` e o `token_endpoint_auth_method`. Modelo mínimo:
+
+```json
+{
+  "_id": "<client_id>",
+  "payload": {
+    "client_id": "<client_id>",
+    "token_endpoint_auth_method": "private_key_jwt",
+    "grant_types": ["authorization_code", "client_credentials", "implicit", "refresh_token"],
+    "response_types": ["code id_token"],
+    "redirect_uris": ["<callback da sua aplicação>"],
+    "jwks_uri": "<url do seu jwks>",
+    "org_id": "<seu org_id>"
+  }
+}
+```
+
+2. Inclua o callback da sua aplicação em `redirect_uris`. O Authorization Server só aceita um redirect que esteja cadastrado.
+3. Suba o ambiente de novo para o client entrar.
+
+Como alternativa, o registro dinâmico de clients (DCR) está disponível no endpoint `/reg`, via host matls.
+
+### 2.4 Certificado de cliente
+
+No mTLS, o seu client apresenta um certificado emitido pela CA local (`ca.crt`). Os pares de exemplo `client_one` e `client_two` ficam em `mock-service-os/certs`. Para gerar um par novo para o seu client, use o gerador de certificados do projeto.
+
+### 2.5 Executar o fluxo de compartilhamento de dados
+
+Com o ambiente no ar e o seu client registrado:
+
+1. Obtenha um token com `client_credentials` e mTLS em `matls-auth.local/token`.
+2. Crie o consentimento em `matls-api.local/open-insurance/consents/v3/consents`.
+3. Autorize: redirecione o usuário para o Authorization Server, faça login com um dos usuários de teste (credenciais no início desta página) e aprove na tela de consentimento.
+4. Troque o `code` por um token.
+5. Chame as APIs de dados em `matls-api.local/open-insurance/...` com o token e o `consentId`.
+
+Cada usuário de teste já vem com dados nas principais famílias de produto (patrimonial, auto, vida, previdência, capitalização, pessoa, entre outras), então o iniciador exercita as APIs de dados logo após o consentimento.
+
+Para a lista completa de APIs e versões disponíveis, consulte a página [APIs disponíveis](https://github.com/br-openinsurance/MockOPIN/wiki/APIs-Dispon%C3%ADveis).
