@@ -14,7 +14,7 @@ Esta página lista todas as APIs do Open Insurance Brasil que já estão dispon�
 | 2 | Patrimonial | v2.0.0 | ✅ Disponível | 
 | 2 | Pension Plan | v2.0.0 | ✅ Disponível | 
 | 2 | Person | v2.0.0 | ✅ Disponível | 
-| 2 | Resources | v2.5.0 <br> v3.0.0 | ✅ Disponível |  
+| 2 | Resources | v3.0.0 | ✅ Disponível |  
 | 2 | Responsibility | v2.0.0 | ✅ Disponível | 
 | 2 | Rural | v2.0.0 | ✅ Disponível | 
 | 2 | Transport | v2.0.0 | ✅ Disponível |
